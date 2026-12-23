@@ -7,11 +7,7 @@ using namespace std;
 #define SIZE_X 500
 #define SIZE_Y 500
 
-struct ant {
-	int antX;
-	int antY;
-	int before;
-};
+#include "movement.h"
 
 void print_board(bool[][SIZE_Y]);
 void print_char(bool[][SIZE_Y], int, int);
@@ -29,97 +25,11 @@ int main()
 	{
 		Sleep(1);
 		gotoxy(tant.antY, tant.antX);
-		if (!array[tant.antX][tant.antY])
-		{
-			array[tant.antX][tant.antY] = 1;
-			print_char(array, tant.antX, tant.antY);
-			if (!tant.before)
-			{
-				--tant.antX;
-				if (!tant.antX)
-				{
-					tant.antX = SIZE_X - 1;
-					tant.antY = SIZE_Y - tant.antY;
-				}
-				tant.before = 3;
-			}
-			else if (tant.before == 3)
-			{
-				--tant.antY;
-				if (!tant.antY)
-				{
-					tant.antY = SIZE_Y - 1;
-					tant.antX = SIZE_X - tant.antX;
-				}
-				tant.before = 2;
-			}
-			else if (tant.before == 2)
-			{
-				++tant.antX;
-				if (tant.antX == SIZE_X)
-				{
-					tant.antX = 0;
-					tant.antY = SIZE_Y - tant.antY;
-				}
-				tant.before = 1;
-			}
-			else if (tant.before == 1)
-			{
-				++tant.antY;
-				if (tant.antY == SIZE_Y)
-				{
-					tant.antY = 0;
-					tant.antX = SIZE_X - tant.antX;
-				}
-				tant.before = 0;
-			}
-		}
-		else
-		{
-			array[tant.antX][tant.antY] = 0;
-			print_char(array, tant.antX, tant.antY);
-			if (!tant.before)
-			{
-				++tant.antX;
-				if (tant.antX == SIZE_X)
-				{
-					tant.antX = 0;
-					tant.antY = SIZE_Y - tant.antY;
-					tant.before = 1;
-				}
-				tant.before = 1;
-			}
-			else if (tant.before == 3)
-			{
-				++tant.antY;
-				if (tant.antY == SIZE_Y)
-				{
-					tant.antY = 0;
-					tant.antX = SIZE_X - tant.antX;
-				}
-				tant.before = 0;
-			}
-			else if (tant.before == 2)
-			{
-				--tant.antX;
-				if (!tant.antX)
-				{
-					tant.antX = SIZE_X - 1;
-					tant.antY = SIZE_Y - tant.antY;
-				}
-				tant.before = 3;
-			}
-			else if (tant.before == 1)
-			{
-				--tant.antY;
-				if (!tant.antY)
-				{
-					tant.antY = SIZE_Y - 1;
-					tant.antX = SIZE_X - tant.antX;
-				}
-				tant.before = 2;
-			}
-		}
+		bool& cell = array[tant.antX][tant.antY];
+		const bool was_black = cell;
+		cell = !cell;
+		print_char(array, tant.antX, tant.antY);
+		advance_ant(tant, was_black, SIZE_X, SIZE_Y);
 	}
 
 	return 0;
